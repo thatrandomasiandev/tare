@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "If you use TARE, please cite it as below."
-title: "TARE: Tool Annotation Reuse, Exact"
+title: "TARE: Tool Annotation Replay with Evidence"
+url: "https://sites.google.com/usc.edu/tare/home"
 authors:
   - family-names: Terranova
     given-names: Joshua
@@ -21,3 +22,7 @@ preferred-citation:
       affiliation: "Thomas Lord Department of Computer Science, University of Southern California"
   year: 2026
   status: preprint
+  identifiers:
+    - type: other
+      value: "arXiv:2611.02182"
+  url: "https://arxiv.org/abs/2611.02182"

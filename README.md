@@ -1,6 +1,10 @@
-# TARE — Tool Annotation Reuse, Exact
+# TARE — Tool Annotation Replay with Evidence
+
+[![arXiv](https://img.shields.io/badge/arXiv-2611.02182-b31b1b.svg)](https://arxiv.org/abs/2611.02182)
 
 Code, results, and paper for **Pin and Replay, or Refuse: Conditional Exactness and Probabilistic Validation Across Reference Releases**.
+
+Paper: [arXiv:2611.02182](https://arxiv.org/abs/2611.02182) · Project site: [sites.google.com/usc.edu/tare](https://sites.google.com/usc.edu/tare/home)
 
 Reference databases such as Pfam publish a new release every few weeks to months, and each release forces a full re-search, even though most of the database has not changed (86.6% of Pfam entries were identical between 38.1 and 38.2). TARE wraps an unmodified search program and reruns it only on the entries that can matter. It pins the program's database-size setting to the new release, so the program itself prints the numbers a full run would print. It then tests the replay by adding back entries it left out, and if any output line changes it **refuses** and returns an ordinary full run.
 
