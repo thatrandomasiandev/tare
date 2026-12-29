@@ -1,15 +1,36 @@
 cff-version: 1.2.0
-message: "If you use TARE, please cite it as below."
+message: "If you use TARE, please cite the software release and the paper below."
+type: software
 title: "TARE: Tool Annotation Replay with Evidence"
 url: "https://sites.google.com/usc.edu/tare/home"
+doi: "10.5281/zenodo.25578164"
+abstract: >-
+  TARE wraps an unmodified sequence-annotation program (HMMER on Pfam is the primary
+  application) and reruns it only on the reference entries that can matter when a database
+  release changes, with the program's own database-size setting pinned to the new release.
+  It then tests the replay by adding back entries it left out and refuses, returning an
+  ordinary full run, if any output line changes. Exactness is conditional on a stated
+  contract and tested on each update; runtime assurance is probabilistic validation at a
+  stated prevalence, not a guarantee against shipping any incorrect output.
 authors:
   - family-names: Terranova
     given-names: Joshua
     affiliation: "Thomas Lord Department of Computer Science, University of Southern California"
+    orcid: "https://orcid.org/0009-0003-0160-4180"
   - family-names: Zhang
     given-names: Jiapeng
     affiliation: "Thomas Lord Department of Computer Science, University of Southern California"
 repository-code: "https://github.com/thatrandomasiandev/tare"
+license: BSD-3-Clause
+version: "artifact-20261101"
+date-released: "2026-11-01"
+keywords:
+  - reproducibility
+  - incremental computation
+  - genome annotation
+  - HMMER
+  - Pfam
+  - provenance
 preferred-citation:
   type: article
   title: "Pin and Replay, or Refuse: Conditional Exactness and Probabilistic Validation Across Reference Releases"
@@ -21,8 +42,10 @@ preferred-citation:
       given-names: Jiapeng
       affiliation: "Thomas Lord Department of Computer Science, University of Southern California"
   year: 2026
+  month: 11
+  journal: "arXiv"
   status: preprint
+  url: "https://arxiv.org/abs/2611.02182"
   identifiers:
     - type: other
       value: "arXiv:2611.02182"
-  url: "https://arxiv.org/abs/2611.02182"

@@ -1,0 +1,42 @@
+{
+  "title": "TARE: Tool Annotation Replay with Evidence (code and results for 'Pin and Replay, or Refuse')",
+  "upload_type": "software",
+  "description": "<p>TARE wraps an unmodified sequence-annotation program (HMMER on Pfam is the primary application) and reruns it only on the reference entries that can matter when a database release changes, with the program's own database-size setting pinned to the new release. It then tests the replay by adding back entries it left out and refuses, returning an ordinary full run, if any output line changes.</p><p>Exactness is <em>conditional</em> on a stated contract and is tested on each update; runtime assurance is probabilistic validation at a stated prevalence, not a guarantee against shipping any incorrect output. Across 715,704 output lines from HMMER and Infernal, none differed from a full run; TARE refuses DIAMOND and BLAST+. This archive holds the code, pre-registered protocols, committed result files, figure scripts and the artifact-evaluation image behind the paper.</p>",
+  "creators": [
+    {
+      "name": "Terranova, Joshua",
+      "affiliation": "Thomas Lord Department of Computer Science, University of Southern California",
+      "orcid": "0009-0003-0160-4180"
+    },
+    {
+      "name": "Zhang, Jiapeng",
+      "affiliation": "Thomas Lord Department of Computer Science, University of Southern California"
+    }
+  ],
+  "access_right": "open",
+  "license": "BSD-3-Clause",
+  "keywords": [
+    "reproducibility",
+    "incremental computation",
+    "genome annotation",
+    "HMMER",
+    "Pfam",
+    "provenance"
+  ],
+  "version": "artifact-20261101",
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "relation": "isSupplementTo",
+      "identifier": "arXiv:2611.02182",
+      "scheme": "arxiv",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "relation": "isSupplementTo",
+      "identifier": "https://github.com/thatrandomasiandev/tare",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ]
+}
