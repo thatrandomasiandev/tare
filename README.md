@@ -8,6 +8,8 @@ Paper: [arXiv:2611.02182](https://arxiv.org/abs/2611.02182) · Project site: [si
 
 Reference databases such as Pfam publish a new release every few weeks to months, and each release forces a full re-search, even though most of the database has not changed (86.6% of Pfam entries were identical between 38.1 and 38.2). TARE wraps an unmodified search program and reruns it only on the entries that can matter. It pins the program's database-size setting to the new release, so the program itself prints the numbers a full run would print. It then tests the replay by adding back entries it left out, and if any output line changes it **refuses** and returns an ordinary full run.
 
+**What TARE claims, and what it does not.** Exactness is *conditional*: under a stated contract for each program, a shipped update has the same output lines as a full run, and the contract is tested on every update, not proved. The runtime check is *probabilistic validation* at a stated prevalence (the all-record audit samples 299 records, so a hidden dependency affecting at least 1% of that population ships with probability at most 5%, assuming a valid oracle); it is not a guarantee against shipping any incorrect output, and rarer faults fall outside that bound. HMMER on Pfam is the primary application. Infernal on Rfam is supporting evidence. TARE refuses DIAMOND and BLAST+. Timings come from one release pair (Pfam 38.1 to 38.2) on one node type; see the paper for the release chain and limitations.
+
 Headline results (all from committed files under `pipeline/results/`):
 
 - **3.47× faster** than a full rerun on Pfam 38.1→38.2 under the locked all-record bounded audit (median over 8 unflagged genomes; 95% CI 3.30–3.81). Status: `COMPLETE_CORRECT_CAMPAIGN`.
@@ -31,7 +33,6 @@ pipeline/
   fixtures/       # small inputs used by tests and smokes
   egas/, contracts/  # earlier source-edit driver, kept for reference
 tools/tare-console/  # local web console over pipeline/results and `acts run`
-archive/          # early TARE paper draft and saved stale edits (not live)
 ```
 
 ## Quick start
@@ -67,9 +68,17 @@ Every number in `main.tex` carries a `% source:` comment naming the committed re
 
 Campaign analysis: [`pipeline/results/research_upgrade/08_measurement/campaign_v3/`](pipeline/results/research_upgrade/08_measurement/campaign_v3/).
 
+## License
+
+BSD 3-Clause; see [`LICENSE`](LICENSE). TARE only runs HMMER, Infernal, DIAMOND and BLAST+ as external programs; it does not include or link their code, and each keeps its own license.
+
+## Archive
+
+The release behind the paper (tag `artifact-20261101`) is archived on Zenodo. [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25578164.svg)](https://doi.org/10.5281/zenodo.25578164)
+
 ## Citation
 
-If you use TARE, please cite:
+If you use TARE, please cite the paper below; [`CITATION.cff`](CITATION.cff) also has the software citation.
 
 ```bibtex
 @misc{terranova2026pinreplayrefuseconditional,
