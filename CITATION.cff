@@ -20,6 +20,7 @@ authors:
   - family-names: Zhang
     given-names: Jiapeng
     affiliation: "Thomas Lord Department of Computer Science, University of Southern California"
+    orcid: "https://orcid.org/0000-0002-6410-8649"
 repository-code: "https://github.com/thatrandomasiandev/tare"
 license: BSD-3-Clause
 version: "artifact-20261101"
